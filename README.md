@@ -8,17 +8,6 @@ CVE PoCs — built as a single Rust binary for a low-power ARM box.
 snippets. It never clones, downloads, extracts or executes repository content, and
 it makes no write calls to GitHub. Keep `data/` and `out/` private.
 
-## Why it is shaped like this
-
-| Decision | Reason |
-|---|---|
-| blocking, single-threaded | the bottleneck is GitHub's rate limiter, not the CPU |
-| no `tokio`/`reqwest` | smaller dep tree, faster builds on a 32-bit A53 |
-| `rusqlite` bundled | no system SQLite to install or drift |
-| WAL + `synchronous=NORMAL` | survives `SIGKILL`, minimises flash wear |
-| runit service | Termux has no systemd; `runsv` restarts crashes instantly |
-| heartbeat file | an external watchdog can detect a wedged process |
-
 ## Build (on the box)
 
 ```sh
