@@ -8,6 +8,48 @@ CVE PoCs — built as a single Rust binary for a low-power ARM box.
 snippets. It never clones, downloads, extracts or executes repository content, and
 it makes no write calls to GitHub. Keep `data/` and `out/` private.
 
+## Requirements
+
+**To run it**
+
+| | Minimum |
+|---|---|
+| OS | Linux (glibc), Android/Termux, macOS. Windows is not supported |
+| CPU | any 32- or 64-bit CPU; one core is enough — the bottleneck is GitHub's rate limiter |
+| RAM | ~12 MB resident |
+| Disk | ~3 MB for the binary, plus ~10 MB free for the index; the DB grows ~1 MB per 1,000 skills |
+| Network | outbound HTTPS to `api.github.com` only — no inbound ports, no proxy required |
+| Privileges | none; it runs as an unprivileged user |
+
+**To build it**
+
+| | |
+|---|---|
+| Rust | **1.82 or newer** (`rustup` recommended) |
+| C toolchain | `cc` or `clang` + `make` — needed by the bundled SQLite |
+| Time | ~2 minutes on ARMv7, seconds on x86_64 |
+
+```sh
+# Debian / Ubuntu
+sudo apt install -y build-essential
+curl https://sh.rustup.rs -sSf | sh
+
+# Android / Termux
+pkg install -y rust
+```
+
+No git, Docker, Python or system SQLite is required at runtime.
+
+**Optional**
+
+- A GitHub token with **no scopes**: lifts search from 10 to 30 requests/min and
+  enables the `SKILL.md` code-search pack. Anonymous mode works without it.
+- A supervisor (runit or systemd) for 24/7 operation. `harvest --once` runs fine
+  on its own, e.g. from cron.
+
+**Tested on:** Android 14 / Termux / ARMv7. Linux x86_64 and macOS use the same
+code path and are expected to work, but have not been verified.
+
 ## Build (on the box)
 
 ```sh

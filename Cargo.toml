@@ -2,7 +2,7 @@
 name = "harvest"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.82"
 description = "24/7 GitHub security-research indexer for low-power ARM targets"
 
 [dependencies]
