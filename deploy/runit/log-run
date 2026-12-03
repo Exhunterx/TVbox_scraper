@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Rotating log for the harvest service: 5 MB x 3 files.
+exec svlogd -tt s5000000 n3 "$HOME/.harvest/logs"

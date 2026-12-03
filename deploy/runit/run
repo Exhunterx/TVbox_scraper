@@ -1,0 +1,9 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# runit service for harvest (Termux). Installed by deploy.sh.
+exec 2>&1
+
+export SVDIR="$PREFIX/var/service"
+if [ -n "${GITHUB_TOKEN:-}" ]; then export GITHUB_TOKEN; fi
+
+cd "$HOME/.harvest" || exit 1
+exec "$PREFIX/bin/harvest" --loop --config "$HOME/.harvest/config.json"

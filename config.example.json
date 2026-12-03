@@ -1,0 +1,177 @@
+{
+  "github": {
+    "token": null,
+    "per_page": 100,
+    "max_pages": 3,
+    "timeout_connect_secs": 10,
+    "timeout_read_secs": 30,
+    "user_agent": "harvest/0.1"
+  },
+  "schedule": {
+    "interval_minutes": 180,
+    "jitter_seconds": 300
+  },
+  "filters": {
+    "min_stars": 0,
+    "exclude_archived": true,
+    "exclude_forks": true,
+    "blocked_owners": [],
+    "max_description_chars": 300
+  },
+  "storage": {
+    "db_path": "data/harvest.db",
+    "out_dir": "out",
+    "retention_days": 90
+  },
+  "notify": {
+    "enabled": true,
+    "telegram_bot_token": null,
+    "telegram_chat_id": null,
+    "top_n": 15
+  },
+  "enumerate": {
+    "enabled": true,
+    "max_repos_per_cycle": 10,
+    "min_score": 4.0,
+    "recheck_days": 14,
+    "max_skills_per_repo": 200,
+    "include_references": true
+  },
+  "packs": [
+    {
+      "id": "skill-md-pentest",
+      "kind": "code",
+      "query": "filename:SKILL.md (pentest OR security OR recon)",
+      "min_stars": 0,
+      "weight": 1.5,
+      "tags": ["agent-skill"],
+      "enabled": true
+    },
+    {
+      "id": "skill-md-offsec",
+      "kind": "code",
+      "query": "filename:SKILL.md (exploit OR \"red team\" OR bugbounty)",
+      "min_stars": 0,
+      "weight": 1.5,
+      "tags": ["agent-skill"],
+      "enabled": true
+    },
+    {
+      "id": "agents-md-pentest",
+      "kind": "code",
+      "query": "filename:AGENTS.md (pentest OR exploit OR recon)",
+      "min_stars": 0,
+      "weight": 1.3,
+      "tags": ["agent-skill"],
+      "enabled": true
+    },
+    {
+      "id": "skill-md-bugbounty-readme",
+      "kind": "repo",
+      "query": "\"SKILL.md\" \"bug bounty\" in:readme",
+      "min_stars": 3,
+      "weight": 1.5,
+      "tags": ["agent-skill"],
+      "enabled": true
+    },
+    {
+      "id": "claude-skills-sec",
+      "kind": "repo",
+      "query": "claude skills security in:name,description",
+      "min_stars": 1,
+      "weight": 1.3,
+      "tags": ["agent-skill"],
+      "enabled": true
+    },
+    {
+      "id": "agent-skills-pentest",
+      "kind": "repo",
+      "query": "\"agent skills\" pentest in:name,description",
+      "min_stars": 1,
+      "weight": 1.3,
+      "tags": ["agent-skill"],
+      "enabled": true
+    },
+    {
+      "id": "mcp-pentest",
+      "kind": "repo",
+      "query": "mcp pentest in:name,description",
+      "min_stars": 1,
+      "weight": 1.2,
+      "tags": ["mcp"],
+      "enabled": true
+    },
+    {
+      "id": "mcp-security",
+      "kind": "repo",
+      "query": "mcp security in:name,description",
+      "min_stars": 15,
+      "weight": 0.9,
+      "tags": ["mcp"],
+      "enabled": true
+    },
+    {
+      "id": "ai-agent-pentest",
+      "kind": "repo",
+      "query": "\"ai agent\" pentest in:name,description",
+      "min_stars": 2,
+      "weight": 1.3,
+      "tags": ["agent"],
+      "enabled": true
+    },
+    {
+      "id": "llm-pentest",
+      "kind": "repo",
+      "query": "llm pentest in:name,description",
+      "min_stars": 3,
+      "weight": 1.1,
+      "tags": ["agent"],
+      "enabled": true
+    },
+    {
+      "id": "prompt-pentest",
+      "kind": "repo",
+      "query": "prompt pentest in:name,description",
+      "min_stars": 1,
+      "weight": 1.0,
+      "tags": ["prompt"],
+      "enabled": true
+    },
+    {
+      "id": "awesome-ai-security",
+      "kind": "repo",
+      "query": "awesome ai security in:name,description",
+      "min_stars": 5,
+      "weight": 1.0,
+      "tags": ["awesome"],
+      "enabled": true
+    },
+    {
+      "id": "waf-bypass",
+      "kind": "repo",
+      "query": "waf bypass in:name,description",
+      "min_stars": 5,
+      "weight": 0.9,
+      "tags": ["bypass"],
+      "enabled": true
+    },
+    {
+      "id": "amsi-bypass",
+      "kind": "repo",
+      "query": "amsi bypass in:name,description",
+      "min_stars": 2,
+      "weight": 0.9,
+      "tags": ["bypass"],
+      "enabled": true
+    },
+    {
+      "id": "cve-poc",
+      "kind": "repo",
+      "query": "\"CVE-\" poc in:name,description pushed:>={30_days_ago}",
+      "min_stars": 0,
+      "weight": 0.8,
+      "tags": ["poc"],
+      "enabled": true
+    }
+  ]
+}
